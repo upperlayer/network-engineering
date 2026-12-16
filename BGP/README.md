@@ -11,9 +11,9 @@ traffic engineering and troubleshooting through hands-on labs.
 
 - [x] eBGP Peering
 - [ ] BGP Best Path Selection
-- [ ] BGP Weight
-- [ ] Local Preference
-- [ ] AS Path Prepending
+- [x] BGP Weight
+- [x] Local Preference
+- [x] AS Path Prepending
 - [ ] MED
 - [ ] BGP Communities
 - [ ] Route Filtering
