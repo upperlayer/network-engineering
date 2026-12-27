@@ -1,5 +1,7 @@
 # BGP — quick revision notes
 
+[Next: Cisco BGP best-path selection — twelve checks](02-bgp-best-path-selection.md)
+
 ## BGP fundamentals
 
 | Question | Recall |
