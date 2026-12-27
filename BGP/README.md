@@ -10,15 +10,25 @@ traffic engineering and troubleshooting through hands-on labs.
 ## Lab Roadmap
 
 - [x] eBGP Peering
-- [ ] BGP Best Path Selection
+- [x] BGP Best Path Selection — core checks and path manipulation
 - [x] BGP Weight
 - [x] Local Preference
 - [x] AS Path Prepending
-- [ ] MED
+- [x] MED — completed guided exercise
 - [ ] BGP Communities
 - [ ] Route Filtering
-- [ ] Traffic Engineering
-- [ ] BGP Troubleshooting
+- [x] Prefix-specific route-map policy
+- [x] BGP Session Authentication
+- [x] Traffic Engineering — AS-path prepending and weight
+- [ ] BGP Troubleshooting — continuing practice
+
+## Lab reports
+
+- [Lab 01: Nine-router BGP path selection and traffic engineering](labs/01-bgp-path-selection.md) — topology, observed path-selection results, selective route maps, and authentication troubleshooting.
+
+## Revision notebook
+
+- [BGP notes](notes/README.md) — personal explanations, commands, mistakes, and recall questions. Updated as learning progresses.
 
 ## Lab Environment
 
