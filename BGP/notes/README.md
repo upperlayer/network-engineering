@@ -1,26 +1,56 @@
-# BGP revision notes
+# BGP — quick revision notes
 
-This section is a personal study notebook. Add new notes as concepts are revised, and link to completed labs when useful.
+## BGP fundamentals
 
-## Suggested note format
+| Question | Recall |
+| --- | --- |
+| What is BGP? | Border Gateway Protocol; a path-vector routing protocol. |
+| What does it do? | Exchanges reachability information between routers and selects the best path based on routing policy. |
+| Transport protocol? | TCP, destination port **179**. |
+| eBGP? | Peering between different autonomous systems (ASes). |
+| iBGP? | Peering within the same AS. |
+| How does it prevent AS loops? | Normally rejects an external route containing its own AS in AS_PATH. |
 
-- **Concept:** What am I trying to understand?
-- **My explanation:** Explain it in my own words.
-- **Configuration or command:** A small example.
-- **Verification:** How would I prove it works?
-- **Common mistake:** What did I misunderstand?
-- **Recall question:** What will I ask myself next week?
+**How it works:** Establish TCP → exchange OPEN messages → confirm with KEEPALIVE → exchange UPDATE messages. BGP advertises changes rather than periodically resending its entire table.
 
-## Revision topics
+## BGP neighbor states (in order)
 
-- BGP fundamentals — messages, finite-state machine, TCP 179
-- Best-path selection — sequence and direction of traffic engineering
-- iBGP — next-hop reachability, route reflectors and loop prevention
-- Session hardening — authentication, timers, TTL security
-- Route policy — prefix lists, route maps and communities
+| State | Meaning |
+| --- | --- |
+| 1. Idle | Initial or reset state. |
+| 2. Connect | Trying to establish TCP connection. |
+| 3. Active | TCP failed; trying again. |
+| 4. OpenSent | OPEN sent; waiting for peer OPEN. |
+| 5. OpenConfirm | OPEN accepted; waiting for KEEPALIVE. |
+| 6. Established | Session up; routes can be exchanged. |
 
-## Lab references
+## BGP message types
 
-- [Nine-router BGP path selection and traffic engineering](../labs/01-bgp-path-selection.md)
+| Message | Purpose |
+| --- | --- |
+| OPEN | Starts the BGP session; carries AS, router ID, hold time and capabilities. |
+| UPDATE | Advertises or withdraws routes; carries path attributes. |
+| KEEPALIVE | Keeps the session alive. |
+| NOTIFICATION | Reports a protocol error and closes the session. |
+| ROUTE-REFRESH | Requests routes again without restarting TCP; requires capability support. |
 
-Keep the notes short and revisit them regularly. Add detailed results to the lab reports rather than duplicating them here.
+The first four are the original core message types.
+
+## Timers (Cisco IOS defaults)
+
+- **Keepalive:** 60 seconds.
+- **Hold time:** 180 seconds; if no valid KEEPALIVE or UPDATE arrives within the negotiated hold time, the session expires.
+- Peers negotiate the smaller advertised hold time. Keepalive is usually one-third of the hold time.
+
+## Weekly active recall
+
+Before reading the answers above, explain:
+
+1. What is BGP, and which transport protocol and port does it use?
+2. What are its six states, in order?
+3. What are its four core messages, and what does each do?
+4. What is the difference between Keepalive and Hold time?
+
+Verification: `show ip bgp summary` and `show ip bgp neighbors <peer-IP>`.
+
+[Back to BGP roadmap](../README.md) · [Nine-router lab](../labs/01-bgp-path-selection.md)
